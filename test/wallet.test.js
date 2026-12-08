@@ -229,6 +229,29 @@ test('day of, paid, AMC pass in: the poster style with the QR (no digits)', () =
   assert.ok(plain.json.barcodes && !plain.json.preferredStyleSchemes);
 });
 
+test("the theater comes from the showtime's screen: Regal's name, address and Maps place", () => {
+  const now = Date.UTC(2026, 10, 1, 20);
+  const show = showAt(now, 2 * H, { screen: 'regal-stonestown-12', format: 'RPX', theater: 'Regal Stonestown Galleria' });
+  show.seats.F8.paid = true;
+  show.seats.F9.paid = true;
+  const { json } = pass(show, { now, passes: [AMC] });
+  assert.strictEqual(json.semantics.venueName, 'Regal Stonestown Galleria \u00b7 Aud 12');
+  assert.strictEqual(json.semantics.venuePlaceID, 'ID03FEE66D59B9EB9');
+  assert.deepStrictEqual(json.semantics.venueLocation, { latitude: 37.7290289, longitude: -122.4765769 });
+  assert.strictEqual(fieldOf(json, 'theaterAddress').value, 'Regal Stonestown Galleria, Auditorium 12\n3251 20th Ave, San Francisco, CA 94132');
+  assert.strictEqual(fieldOf(json, 'auditorium').value, '12 (RPX)');
+  assert.strictEqual(json.featuredActions[1].placeIdentifier, 'ID03FEE66D59B9EB9');
+  // Alamo's all-digit seats sort row, then number.
+  const alamo = showAt(now, 20 * DAY, { screen: 'alamo-new-mission-1', seats: {
+    211: { status: 'assigned', name: 'Ana Alvarez', personId: 'p-ana', paid: false, concessions: [] },
+    109: { status: 'assigned', name: 'Sam', personId: 'p-ana', guest: true, paid: false, concessions: [] },
+    110: { status: 'assigned', name: 'Kim', personId: 'p-ana', guest: true, paid: false, concessions: [] }
+  } });
+  const a = pass(alamo, { now }).json;
+  assert.strictEqual(fieldOf(a, 'seats').value, '211, 109, 110', 'their own seat first, then reading order');
+  assert.strictEqual(a.semantics.venueName, 'Alamo Drafthouse New Mission \u00b7 Aud 1');
+});
+
 test('day of, paid, no AMC pass yet: Available Soon', () => {
   const now = Date.UTC(2026, 10, 1, 20);
   const show = showAt(now, 2 * H);

@@ -2736,15 +2736,17 @@ function addShowtime(){
 let draftMovieId = null;
 
 // A new showtime's starting values. Always auditorium 16 (IMAX) and its
-// first format, whatever the last showtime was in. The last one's theater
-// and time carry over; its price only if it was in 16 too, since an IMAX
-// showtime shouldn't start at a Dolby price.
+// first format, whatever the last showtime was in. The last one's time
+// carries over, and its theater if it was typed by hand (a theater's own
+// name follows the screen: see syncTheaterName); its price only if it was
+// in 16 too, since an IMAX showtime shouldn't start at a Dolby price.
 function draftDefaults(movie){
   const latest = (movie.showtimes || []).slice()
     .sort((a, b) => (b.date + 'T' + b.time).localeCompare(a.date + 'T' + a.time))[0];
   const layout = SEAT_LAYOUTS[DEFAULT_SCREEN];
+  const typed = latest && latest.theater && !isTheaterName(latest.theater) ? latest.theater : '';
   return {
-    theater: (latest && latest.theater) || 'AMC Metreon 16',
+    theater: typed || theaterForScreen(DEFAULT_SCREEN).name,
     screen: DEFAULT_SCREEN,
     format: (layout.formats || [])[0] || '',
     price: latest && latest.screen === DEFAULT_SCREEN && typeof latest.price === 'number' ? latest.price : 17.49,
@@ -3859,9 +3861,11 @@ async function deleteShowtime(){
   byId('showTime').addEventListener('change', (e) => queuePatch({ time: e.target.value }, true));
   byId('format').addEventListener('change', (e) => queuePatch({ format: e.target.value }, true));
   byId('screen').addEventListener('change', (e) => {
-    // A different screen can mean a different list of formats.
+    // A different screen can mean a different list of formats, and a
+    // different theater.
     syncFormatOptions();
-    queuePatch({ screen: e.target.value, format: byId('format').value }, true);
+    const theater = syncTheaterName();
+    queuePatch({ screen: e.target.value, format: byId('format').value, ...(theater ? { theater } : {}) }, true);
     buildSeatGrid();
   });
   byId('price').addEventListener('input', (e) => { queuePatch({ price: e.target.value }); Object.keys(seatEls).forEach(renderSeat); updateSummary(); });
@@ -4328,6 +4332,24 @@ function syncFormatOptions(preferred){
   select.disabled = single;
   document.getElementById('formatField').classList.toggle('hidden', single);
   document.getElementById('screenField').classList.toggle('sf-wide', single);
+}
+
+// Whether the Theater field holds one of SEAT_THEATERS' own names (as
+// opposed to something typed).
+function isTheaterName(text){
+  return Object.values(SEAT_THEATERS).some(th => th.name === String(text || '').trim());
+}
+
+// Picking a screen in another theater puts that theater's name in the
+// Theater field -- unless the host typed something of their own there,
+// which stays. Answers the new name if it changed it, for the save.
+function syncTheaterName(){
+  const field = document.getElementById('theaterField');
+  const theater = theaterForScreen(document.getElementById('screen').value);
+  if (!theater || field.value.trim() === theater.name) return null;
+  if (field.value.trim() && !isTheaterName(field.value)) return null;
+  field.value = theater.name;
+  return theater.name;
 }
 
 // Builds the Screen dropdown's options from SEAT_LAYOUTS (seat-layout.js),

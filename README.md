@@ -426,9 +426,10 @@ PDT without anyone picking which — the zone's rules decide, from `Intl`'s
 timezone data. That's a two-pass conversion (the offset needed to do the
 conversion depends on the result), which gets the hour either side of a
 DST change right rather than approximately right. `SHOWTIME_TIMEZONE` in
-`server.js` is a constant today because every screen this app knows about
-is at Metreon; when that stops being true, a showtime will need to carry
-its own zone.
+`server.js` comes from the theaters' `timeZone` in `SEAT_THEATERS`
+(`public/seat-layout.js`); all three are in San Francisco, so it's one
+zone, and `lib/seatLayouts.js` refuses to start if a theater in another
+zone is added before showtimes carry their own.
 
 Each event is a flat **3 hours**. Nothing here knows a film's real
 runtime, and what the block on someone's calendar is for is trailers, the
@@ -860,15 +861,16 @@ guest's), until 20 minutes after it starts; with none, "Nothing booked".
   colours come from it. Without one, the poster does both jobs.
 - **The bottom row** is Auditorium, Seat(s), Ticket. A special format
   rides along with the auditorium: 16 (IMAX 70mm), 16 (IMAX Laser),
-  13 (Dolby), 11 (ScreenX), and (3D) for RealD 3D; Single Laser shows
-  just the number.
+  13 (Dolby), 11 (ScreenX), 12 (RPX), 1 (4DX), and (3D) for RealD 3D;
+  Single Laser and Standard show just the number.
 - **Seats** go in Wallet's semantics as `seatNumber` "F8" (row and seat
   separately read worse; `seatIdentifier` doesn't show).
 - **Buttons** under the card, with Wallet's own words (a pass can't set
   them): **Order Delivery or Pickup** (opens My Showtimes) while food
   orders are open and they're not A-List, or anything's owed, and **View
-  Schedule** (on the day of the show, **Go to Location**: the Metreon in
-  Apple Maps, by its place ID) (Tickets
+  Schedule** (on the day of the show, **Go to Location**: the showtime's
+  theater in Apple Maps, by its place ID from `SEAT_THEATERS`, which also
+  gives the pass its venue name, address and coordinates) (Tickets
   opened on All Movies, `/?tab=movies`).
   Paying is a **Pay for Ticket** Venmo link on the back (`venmo://` links
   aren't allowed in a pass). Checked against Wallet's own parser and

@@ -66,7 +66,7 @@
 // for a theater Fandango sells, add it to THEATERS in the generator and
 // fetch. The admin editor's screen picker is built from this object at
 // load time (grouped by `theater`), so there's nothing else to wire up
-// for the map itself.
+// for the map itself (a new theater also needs its SEAT_THEATERS entry).
 const SEAT_LAYOUTS = {
   // IMAX (Auditorium 16). Row A's count and row B's count (34, seat B34
   // is visible) are read directly off a close-up screenshot of the real
@@ -783,6 +783,50 @@ const SEAT_LAYOUTS = {
   },
   // ---- END GENERATED ----
 };
+
+// Where each theater is, keyed by the part of a screen key before its
+// auditorium number ("amc-metreon" for "amc-metreon-16"): its name as
+// friends see it (and the admin's Theater field starts as), its chain
+// (AMC-only features -- A-List, AMC's passes -- check it), its address,
+// and what a Wallet pass needs for Maps -- an Apple Maps place ID (from
+// MapKit, MKMapItem.identifier; looked up by name and checked against the
+// address) and coordinates. `timeZone` is the zone its showtimes' wall
+// clock is in; server.js insists they all agree (see SHOWTIME_TIMEZONE).
+const SEAT_THEATERS = {
+  'amc-metreon': {
+    name: 'AMC Metreon 16',
+    chain: 'AMC',
+    address: '135 4th St #3000, San Francisco, CA 94103',
+    placeID: 'IEFA03AAF404DD9DA',
+    latitude: 37.7843643,
+    longitude: -122.4034055,
+    timeZone: 'America/Los_Angeles'
+  },
+  'alamo-new-mission': {
+    name: 'Alamo Drafthouse New Mission',
+    chain: 'Alamo Drafthouse',
+    address: '2550 Mission St, San Francisco, CA 94110',
+    placeID: 'I93320E18F0316728',
+    latitude: 37.7562307,
+    longitude: -122.4190001,
+    timeZone: 'America/Los_Angeles'
+  },
+  'regal-stonestown': {
+    name: 'Regal Stonestown Galleria',
+    chain: 'Regal',
+    address: '3251 20th Ave, San Francisco, CA 94132',
+    placeID: 'ID03FEE66D59B9EB9',
+    latitude: 37.7290289,
+    longitude: -122.4765769,
+    timeZone: 'America/Los_Angeles'
+  }
+};
+
+// The theater a screen key is in, or null for one this file doesn't know.
+function theaterForScreen(screenId){
+  const m = /^(.+)-\d+$/.exec(screenId || '');
+  return (m && SEAT_THEATERS[m[1]]) || null;
+}
 
 // Kept in sync by hand with the same-named constant in server.js (a
 // separate runtime that can't share this file) -- both should point at

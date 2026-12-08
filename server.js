@@ -1307,11 +1307,11 @@ function icsFold(line) {
   return out.join('\r\n');
 }
 
-// Every screen this app knows about is at AMC Metreon in San Francisco
-// (see SEAT_LAYOUTS in public/seat-layout.js). When that stops being
-// true, a showtime will need to carry its own timezone and this becomes
-// a per-showtime lookup rather than a constant.
-const SHOWTIME_TIMEZONE = 'America/Los_Angeles';
+// The zone showtimes' dates and times are in: their theater's
+// (SEAT_THEATERS in public/seat-layout.js). Every theater there is in San
+// Francisco, so it's one zone for all; lib/seatLayouts.js refuses to start
+// if a theater in another zone is added before showtimes carry their own.
+const { SHOWTIME_TIMEZONE } = seatLayouts;
 
 // How far the named zone was from UTC at a given instant, in ms.
 // Formatting the instant AS that zone and reading the wall-clock fields
