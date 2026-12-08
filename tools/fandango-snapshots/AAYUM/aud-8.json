@@ -1,0 +1,490 @@
+{
+ "theaterId": "AAYUM",
+ "theaterName": "Regal Stonestown Galleria ScreenX, 4DX, & RPX",
+ "auditoriumId": 8,
+ "totalSeatCount": 46,
+ "seats": [
+  {
+   "id": "A11",
+   "row": 1,
+   "column": 2,
+   "type": "standard",
+   "x": 0.4,
+   "y": 0,
+   "width": 92,
+   "height": 92
+  },
+  {
+   "id": "A10",
+   "row": 1,
+   "column": 3,
+   "type": "standard",
+   "x": 120.7,
+   "y": 0,
+   "width": 92,
+   "height": 92
+  },
+  {
+   "id": "A9",
+   "row": 1,
+   "column": 4,
+   "type": "standard",
+   "x": 241,
+   "y": 0,
+   "width": 92,
+   "height": 92
+  },
+  {
+   "id": "A8",
+   "row": 1,
+   "column": 5,
+   "type": "standard",
+   "x": 361.4,
+   "y": 0,
+   "width": 92,
+   "height": 92
+  },
+  {
+   "id": "A7",
+   "row": 1,
+   "column": 6,
+   "type": "standard",
+   "x": 481.7,
+   "y": 0,
+   "width": 92,
+   "height": 92
+  },
+  {
+   "id": "A6",
+   "row": 1,
+   "column": 7,
+   "type": "standard",
+   "x": 602,
+   "y": 0,
+   "width": 92,
+   "height": 92
+  },
+  {
+   "id": "A5",
+   "row": 1,
+   "column": 8,
+   "type": "standard",
+   "x": 722.3,
+   "y": 0,
+   "width": 92,
+   "height": 92
+  },
+  {
+   "id": "A4",
+   "row": 1,
+   "column": 9,
+   "type": "standard",
+   "x": 842.7,
+   "y": 0,
+   "width": 92,
+   "height": 92
+  },
+  {
+   "id": "A3",
+   "row": 1,
+   "column": 10,
+   "type": "standard",
+   "x": 963,
+   "y": 0,
+   "width": 92,
+   "height": 92
+  },
+  {
+   "id": "A2",
+   "row": 1,
+   "column": 11,
+   "type": "standard",
+   "x": 1083.3,
+   "y": 0,
+   "width": 92,
+   "height": 92
+  },
+  {
+   "id": "A1",
+   "row": 1,
+   "column": 12,
+   "type": "standard",
+   "x": 1203.6,
+   "y": 0,
+   "width": 92,
+   "height": 92
+  },
+  {
+   "id": "B11",
+   "row": 2,
+   "column": 2,
+   "type": "standard",
+   "x": 0.4,
+   "y": 235.3,
+   "width": 92,
+   "height": 92
+  },
+  {
+   "id": "B10",
+   "row": 2,
+   "column": 3,
+   "type": "standard",
+   "x": 120.7,
+   "y": 235.3,
+   "width": 92,
+   "height": 92
+  },
+  {
+   "id": "B9",
+   "row": 2,
+   "column": 4,
+   "type": "standard",
+   "x": 241,
+   "y": 235.3,
+   "width": 92,
+   "height": 92
+  },
+  {
+   "id": "B8",
+   "row": 2,
+   "column": 5,
+   "type": "standard",
+   "x": 361.4,
+   "y": 235.3,
+   "width": 92,
+   "height": 92
+  },
+  {
+   "id": "B7",
+   "row": 2,
+   "column": 6,
+   "type": "standard",
+   "x": 481.7,
+   "y": 235.3,
+   "width": 92,
+   "height": 92
+  },
+  {
+   "id": "B6",
+   "row": 2,
+   "column": 7,
+   "type": "standard",
+   "x": 602,
+   "y": 235.3,
+   "width": 92,
+   "height": 92
+  },
+  {
+   "id": "B5",
+   "row": 2,
+   "column": 8,
+   "type": "standard",
+   "x": 722.3,
+   "y": 235.3,
+   "width": 92,
+   "height": 92
+  },
+  {
+   "id": "B4",
+   "row": 2,
+   "column": 9,
+   "type": "standard",
+   "x": 842.7,
+   "y": 235.3,
+   "width": 92,
+   "height": 92
+  },
+  {
+   "id": "B3",
+   "row": 2,
+   "column": 10,
+   "type": "standard",
+   "x": 963,
+   "y": 235.3,
+   "width": 92,
+   "height": 92
+  },
+  {
+   "id": "B2",
+   "row": 2,
+   "column": 11,
+   "type": "standard",
+   "x": 1083.3,
+   "y": 235.3,
+   "width": 92,
+   "height": 92
+  },
+  {
+   "id": "B1",
+   "row": 2,
+   "column": 12,
+   "type": "standard",
+   "x": 1203.6,
+   "y": 235.3,
+   "width": 92,
+   "height": 92
+  },
+  {
+   "id": "C7",
+   "row": 3,
+   "column": 2,
+   "type": "standard",
+   "x": 0.7,
+   "y": 470.2,
+   "width": 92,
+   "height": 92
+  },
+  {
+   "id": "C6",
+   "row": 3,
+   "column": 3,
+   "type": "companion",
+   "x": 121,
+   "y": 470.2,
+   "width": 92,
+   "height": 92
+  },
+  {
+   "id": "C5",
+   "row": 3,
+   "column": 5,
+   "type": "wheelchair",
+   "x": 306.3,
+   "y": 470.2,
+   "width": 92,
+   "height": 92
+  },
+  {
+   "id": "C4",
+   "row": 3,
+   "column": 7,
+   "type": "wheelchair",
+   "x": 550.7,
+   "y": 470.2,
+   "width": 92,
+   "height": 92
+  },
+  {
+   "id": "C3",
+   "row": 3,
+   "column": 8,
+   "type": "companion",
+   "x": 722,
+   "y": 470.2,
+   "width": 92,
+   "height": 92
+  },
+  {
+   "id": "C2",
+   "row": 3,
+   "column": 9,
+   "type": "standard",
+   "x": 842.3,
+   "y": 470.2,
+   "width": 92,
+   "height": 92
+  },
+  {
+   "id": "C1",
+   "row": 3,
+   "column": 10,
+   "type": "standard",
+   "x": 962.6,
+   "y": 470.2,
+   "width": 92,
+   "height": 92
+  },
+  {
+   "id": "D9",
+   "row": 4,
+   "column": 2,
+   "type": "standard",
+   "x": 0,
+   "y": 705,
+   "width": 92,
+   "height": 92
+  },
+  {
+   "id": "D8",
+   "row": 4,
+   "column": 3,
+   "type": "standard",
+   "x": 120.4,
+   "y": 705,
+   "width": 92,
+   "height": 92
+  },
+  {
+   "id": "D7",
+   "row": 4,
+   "column": 4,
+   "type": "standard",
+   "x": 240.7,
+   "y": 705,
+   "width": 92,
+   "height": 92
+  },
+  {
+   "id": "D6",
+   "row": 4,
+   "column": 5,
+   "type": "standard",
+   "x": 361,
+   "y": 705,
+   "width": 92,
+   "height": 92
+  },
+  {
+   "id": "D5",
+   "row": 4,
+   "column": 6,
+   "type": "standard",
+   "x": 481.3,
+   "y": 705,
+   "width": 92,
+   "height": 92
+  },
+  {
+   "id": "D4",
+   "row": 4,
+   "column": 7,
+   "type": "standard",
+   "x": 601.6,
+   "y": 705,
+   "width": 92,
+   "height": 92
+  },
+  {
+   "id": "D3",
+   "row": 4,
+   "column": 8,
+   "type": "standard",
+   "x": 722,
+   "y": 705,
+   "width": 92,
+   "height": 92
+  },
+  {
+   "id": "D2",
+   "row": 4,
+   "column": 9,
+   "type": "standard",
+   "x": 842.3,
+   "y": 705,
+   "width": 92,
+   "height": 92
+  },
+  {
+   "id": "D1",
+   "row": 4,
+   "column": 10,
+   "type": "standard",
+   "x": 962.6,
+   "y": 705,
+   "width": 92,
+   "height": 92
+  },
+  {
+   "id": "E9",
+   "row": 5,
+   "column": 2,
+   "type": "standard",
+   "x": 0,
+   "y": 939.9,
+   "width": 92,
+   "height": 92
+  },
+  {
+   "id": "E8",
+   "row": 5,
+   "column": 3,
+   "type": "standard",
+   "x": 120.4,
+   "y": 939.9,
+   "width": 92,
+   "height": 92
+  },
+  {
+   "id": "E7",
+   "row": 5,
+   "column": 4,
+   "type": "standard",
+   "x": 240.7,
+   "y": 939.9,
+   "width": 92,
+   "height": 92
+  },
+  {
+   "id": "E6",
+   "row": 5,
+   "column": 5,
+   "type": "standard",
+   "x": 361,
+   "y": 939.9,
+   "width": 92,
+   "height": 92
+  },
+  {
+   "id": "E5",
+   "row": 5,
+   "column": 6,
+   "type": "standard",
+   "x": 481.3,
+   "y": 939.9,
+   "width": 92,
+   "height": 92
+  },
+  {
+   "id": "E4",
+   "row": 5,
+   "column": 7,
+   "type": "standard",
+   "x": 601.6,
+   "y": 939.9,
+   "width": 92,
+   "height": 92
+  },
+  {
+   "id": "E3",
+   "row": 5,
+   "column": 8,
+   "type": "standard",
+   "x": 722,
+   "y": 939.9,
+   "width": 92,
+   "height": 92
+  },
+  {
+   "id": "E2",
+   "row": 5,
+   "column": 9,
+   "type": "standard",
+   "x": 842.3,
+   "y": 939.9,
+   "width": 92,
+   "height": 92
+  },
+  {
+   "id": "E1",
+   "row": 5,
+   "column": 10,
+   "type": "standard",
+   "x": 962.6,
+   "y": 939.9,
+   "width": 92,
+   "height": 92
+  }
+ ],
+ "soldAs": [
+  {
+   "header": "Standard",
+   "amenities": [
+    "Reserved seating",
+    "Closed caption",
+    "Accessibility devices available",
+    "Recliner Seats"
+   ],
+   "count": 2
+  }
+ ]
+}

@@ -1,0 +1,872 @@
+{
+ "theaterId": "AAXPV",
+ "theaterName": "Alamo Drafthouse Cinema New Mission",
+ "auditoriumId": 5,
+ "totalSeatCount": 83,
+ "seats": [
+  {
+   "id": "118",
+   "row": 1,
+   "column": 8,
+   "type": "standard",
+   "x": 191.79,
+   "y": 0,
+   "width": 38.95,
+   "height": 38.94
+  },
+  {
+   "id": "117",
+   "row": 1,
+   "column": 9,
+   "type": "standard",
+   "x": 239.73,
+   "y": 0,
+   "width": 38.95,
+   "height": 38.94
+  },
+  {
+   "id": "116",
+   "row": 1,
+   "column": 10,
+   "type": "standard",
+   "x": 287.69,
+   "y": 0,
+   "width": 38.95,
+   "height": 38.94
+  },
+  {
+   "id": "115",
+   "row": 1,
+   "column": 11,
+   "type": "standard",
+   "x": 335.63,
+   "y": 0,
+   "width": 38.95,
+   "height": 38.94
+  },
+  {
+   "id": "114",
+   "row": 1,
+   "column": 12,
+   "type": "standard",
+   "x": 383.56,
+   "y": 0,
+   "width": 38.95,
+   "height": 38.94
+  },
+  {
+   "id": "113",
+   "row": 1,
+   "column": 13,
+   "type": "standard",
+   "x": 431.51,
+   "y": 0,
+   "width": 38.95,
+   "height": 38.94
+  },
+  {
+   "id": "112",
+   "row": 1,
+   "column": 14,
+   "type": "standard",
+   "x": 479.46,
+   "y": 0,
+   "width": 38.95,
+   "height": 38.94
+  },
+  {
+   "id": "111",
+   "row": 1,
+   "column": 15,
+   "type": "standard",
+   "x": 527.39,
+   "y": 0,
+   "width": 38.95,
+   "height": 38.94
+  },
+  {
+   "id": "110",
+   "row": 1,
+   "column": 16,
+   "type": "standard",
+   "x": 575.35,
+   "y": 0,
+   "width": 38.95,
+   "height": 38.94
+  },
+  {
+   "id": "109",
+   "row": 1,
+   "column": 17,
+   "type": "standard",
+   "x": 623.29,
+   "y": 0,
+   "width": 38.95,
+   "height": 38.94
+  },
+  {
+   "id": "108",
+   "row": 1,
+   "column": 18,
+   "type": "standard",
+   "x": 671.24,
+   "y": 0,
+   "width": 38.95,
+   "height": 38.94
+  },
+  {
+   "id": "107",
+   "row": 1,
+   "column": 19,
+   "type": "standard",
+   "x": 719.19,
+   "y": 0,
+   "width": 38.95,
+   "height": 38.94
+  },
+  {
+   "id": "106",
+   "row": 1,
+   "column": 20,
+   "type": "standard",
+   "x": 767.13,
+   "y": 0,
+   "width": 38.95,
+   "height": 38.94
+  },
+  {
+   "id": "105",
+   "row": 1,
+   "column": 21,
+   "type": "standard",
+   "x": 815.07,
+   "y": 0,
+   "width": 38.95,
+   "height": 38.94
+  },
+  {
+   "id": "104",
+   "row": 1,
+   "column": 22,
+   "type": "standard",
+   "x": 863.01,
+   "y": 0,
+   "width": 38.95,
+   "height": 38.94
+  },
+  {
+   "id": "103",
+   "row": 1,
+   "column": 23,
+   "type": "standard",
+   "x": 910.97,
+   "y": 0,
+   "width": 38.95,
+   "height": 38.94
+  },
+  {
+   "id": "102",
+   "row": 1,
+   "column": 24,
+   "type": "standard",
+   "x": 958.9,
+   "y": 0,
+   "width": 38.95,
+   "height": 38.94
+  },
+  {
+   "id": "101",
+   "row": 1,
+   "column": 25,
+   "type": "standard",
+   "x": 1006.85,
+   "y": 0,
+   "width": 38.95,
+   "height": 38.94
+  },
+  {
+   "id": "223",
+   "row": 2,
+   "column": 5,
+   "type": "standard",
+   "x": 47.96,
+   "y": 97.58,
+   "width": 38.95,
+   "height": 38.94
+  },
+  {
+   "id": "222",
+   "row": 2,
+   "column": 6,
+   "type": "standard",
+   "x": 95.89,
+   "y": 97.58,
+   "width": 38.95,
+   "height": 38.94
+  },
+  {
+   "id": "221",
+   "row": 2,
+   "column": 7,
+   "type": "standard",
+   "x": 143.84,
+   "y": 97.58,
+   "width": 38.95,
+   "height": 38.94
+  },
+  {
+   "id": "220",
+   "row": 2,
+   "column": 8,
+   "type": "standard",
+   "x": 191.78,
+   "y": 97.58,
+   "width": 38.95,
+   "height": 38.94
+  },
+  {
+   "id": "219",
+   "row": 2,
+   "column": 9,
+   "type": "standard",
+   "x": 239.73,
+   "y": 97.58,
+   "width": 38.95,
+   "height": 38.94
+  },
+  {
+   "id": "218",
+   "row": 2,
+   "column": 10,
+   "type": "standard",
+   "x": 287.66,
+   "y": 97.58,
+   "width": 38.95,
+   "height": 38.94
+  },
+  {
+   "id": "217",
+   "row": 2,
+   "column": 11,
+   "type": "standard",
+   "x": 335.61,
+   "y": 97.58,
+   "width": 38.95,
+   "height": 38.94
+  },
+  {
+   "id": "216",
+   "row": 2,
+   "column": 12,
+   "type": "wheelchair",
+   "x": 383.56,
+   "y": 97.58,
+   "width": 38.95,
+   "height": 38.94
+  },
+  {
+   "id": "215",
+   "row": 2,
+   "column": 14,
+   "type": "wheelchair",
+   "x": 479.44,
+   "y": 97.58,
+   "width": 38.95,
+   "height": 38.94
+  },
+  {
+   "id": "214",
+   "row": 2,
+   "column": 15,
+   "type": "standard",
+   "x": 527.39,
+   "y": 97.58,
+   "width": 38.95,
+   "height": 38.94
+  },
+  {
+   "id": "213",
+   "row": 2,
+   "column": 16,
+   "type": "standard",
+   "x": 575.33,
+   "y": 97.58,
+   "width": 38.95,
+   "height": 38.94
+  },
+  {
+   "id": "212",
+   "row": 2,
+   "column": 17,
+   "type": "wheelchair",
+   "x": 623.27,
+   "y": 97.58,
+   "width": 38.95,
+   "height": 38.94
+  },
+  {
+   "id": "211",
+   "row": 2,
+   "column": 19,
+   "type": "wheelchair",
+   "x": 719.18,
+   "y": 97.58,
+   "width": 38.95,
+   "height": 38.94
+  },
+  {
+   "id": "210",
+   "row": 2,
+   "column": 20,
+   "type": "standard",
+   "x": 767.12,
+   "y": 97.58,
+   "width": 38.95,
+   "height": 38.94
+  },
+  {
+   "id": "209",
+   "row": 2,
+   "column": 21,
+   "type": "standard",
+   "x": 815.06,
+   "y": 97.58,
+   "width": 38.95,
+   "height": 38.94
+  },
+  {
+   "id": "208",
+   "row": 2,
+   "column": 22,
+   "type": "standard",
+   "x": 863.02,
+   "y": 97.58,
+   "width": 38.95,
+   "height": 38.94
+  },
+  {
+   "id": "207",
+   "row": 2,
+   "column": 23,
+   "type": "standard",
+   "x": 910.96,
+   "y": 97.58,
+   "width": 38.95,
+   "height": 38.94
+  },
+  {
+   "id": "206",
+   "row": 2,
+   "column": 24,
+   "type": "standard",
+   "x": 958.89,
+   "y": 97.58,
+   "width": 38.95,
+   "height": 38.94
+  },
+  {
+   "id": "205",
+   "row": 2,
+   "column": 25,
+   "type": "standard",
+   "x": 1006.85,
+   "y": 97.58,
+   "width": 38.95,
+   "height": 38.94
+  },
+  {
+   "id": "204",
+   "row": 2,
+   "column": 26,
+   "type": "standard",
+   "x": 1054.79,
+   "y": 97.58,
+   "width": 38.95,
+   "height": 38.94
+  },
+  {
+   "id": "203",
+   "row": 2,
+   "column": 27,
+   "type": "standard",
+   "x": 1102.73,
+   "y": 97.58,
+   "width": 38.95,
+   "height": 38.94
+  },
+  {
+   "id": "202",
+   "row": 2,
+   "column": 28,
+   "type": "standard",
+   "x": 1150.68,
+   "y": 97.58,
+   "width": 38.95,
+   "height": 38.94
+  },
+  {
+   "id": "201",
+   "row": 2,
+   "column": 29,
+   "type": "standard",
+   "x": 1198.63,
+   "y": 97.58,
+   "width": 38.95,
+   "height": 38.94
+  },
+  {
+   "id": "321",
+   "row": 3,
+   "column": 5,
+   "type": "standard",
+   "x": 47.96,
+   "y": 194.97,
+   "width": 38.95,
+   "height": 38.94
+  },
+  {
+   "id": "320",
+   "row": 3,
+   "column": 6,
+   "type": "standard",
+   "x": 95.89,
+   "y": 194.97,
+   "width": 38.95,
+   "height": 38.94
+  },
+  {
+   "id": "319",
+   "row": 3,
+   "column": 7,
+   "type": "standard",
+   "x": 143.84,
+   "y": 194.97,
+   "width": 38.95,
+   "height": 38.94
+  },
+  {
+   "id": "318",
+   "row": 3,
+   "column": 8,
+   "type": "standard",
+   "x": 191.77,
+   "y": 194.97,
+   "width": 38.95,
+   "height": 38.94
+  },
+  {
+   "id": "317",
+   "row": 3,
+   "column": 9,
+   "type": "standard",
+   "x": 239.73,
+   "y": 194.97,
+   "width": 38.95,
+   "height": 38.94
+  },
+  {
+   "id": "316",
+   "row": 3,
+   "column": 10,
+   "type": "standard",
+   "x": 287.67,
+   "y": 194.97,
+   "width": 38.95,
+   "height": 38.94
+  },
+  {
+   "id": "315",
+   "row": 3,
+   "column": 11,
+   "type": "standard",
+   "x": 335.61,
+   "y": 194.97,
+   "width": 38.95,
+   "height": 38.94
+  },
+  {
+   "id": "314",
+   "row": 3,
+   "column": 12,
+   "type": "standard",
+   "x": 383.56,
+   "y": 194.97,
+   "width": 38.95,
+   "height": 38.94
+  },
+  {
+   "id": "313",
+   "row": 3,
+   "column": 13,
+   "type": "standard",
+   "x": 431.51,
+   "y": 194.97,
+   "width": 38.95,
+   "height": 38.94
+  },
+  {
+   "id": "312",
+   "row": 3,
+   "column": 14,
+   "type": "standard",
+   "x": 479.45,
+   "y": 194.97,
+   "width": 38.95,
+   "height": 38.94
+  },
+  {
+   "id": "311",
+   "row": 3,
+   "column": 15,
+   "type": "standard",
+   "x": 527.39,
+   "y": 194.97,
+   "width": 38.95,
+   "height": 38.94
+  },
+  {
+   "id": "310",
+   "row": 3,
+   "column": 20,
+   "type": "standard",
+   "x": 767.11,
+   "y": 194.97,
+   "width": 38.95,
+   "height": 38.94
+  },
+  {
+   "id": "309",
+   "row": 3,
+   "column": 21,
+   "type": "standard",
+   "x": 815.06,
+   "y": 194.97,
+   "width": 38.95,
+   "height": 38.94
+  },
+  {
+   "id": "308",
+   "row": 3,
+   "column": 22,
+   "type": "standard",
+   "x": 863.02,
+   "y": 194.97,
+   "width": 38.95,
+   "height": 38.94
+  },
+  {
+   "id": "307",
+   "row": 3,
+   "column": 23,
+   "type": "standard",
+   "x": 910.95,
+   "y": 194.97,
+   "width": 38.95,
+   "height": 38.94
+  },
+  {
+   "id": "306",
+   "row": 3,
+   "column": 24,
+   "type": "standard",
+   "x": 958.9,
+   "y": 194.97,
+   "width": 38.95,
+   "height": 38.94
+  },
+  {
+   "id": "305",
+   "row": 3,
+   "column": 25,
+   "type": "standard",
+   "x": 1006.85,
+   "y": 194.97,
+   "width": 38.95,
+   "height": 38.94
+  },
+  {
+   "id": "304",
+   "row": 3,
+   "column": 26,
+   "type": "standard",
+   "x": 1054.79,
+   "y": 194.97,
+   "width": 38.95,
+   "height": 38.94
+  },
+  {
+   "id": "303",
+   "row": 3,
+   "column": 27,
+   "type": "standard",
+   "x": 1102.73,
+   "y": 194.97,
+   "width": 38.95,
+   "height": 38.94
+  },
+  {
+   "id": "302",
+   "row": 3,
+   "column": 28,
+   "type": "standard",
+   "x": 1150.68,
+   "y": 194.97,
+   "width": 38.95,
+   "height": 38.94
+  },
+  {
+   "id": "301",
+   "row": 3,
+   "column": 29,
+   "type": "standard",
+   "x": 1198.63,
+   "y": 194.97,
+   "width": 38.95,
+   "height": 38.94
+  },
+  {
+   "id": "421",
+   "row": 4,
+   "column": 4,
+   "type": "standard",
+   "x": 0,
+   "y": 292.36,
+   "width": 38.95,
+   "height": 38.94
+  },
+  {
+   "id": "420",
+   "row": 4,
+   "column": 5,
+   "type": "standard",
+   "x": 47.94,
+   "y": 292.36,
+   "width": 38.95,
+   "height": 38.94
+  },
+  {
+   "id": "419",
+   "row": 4,
+   "column": 6,
+   "type": "standard",
+   "x": 95.9,
+   "y": 292.36,
+   "width": 38.95,
+   "height": 38.94
+  },
+  {
+   "id": "418",
+   "row": 4,
+   "column": 7,
+   "type": "standard",
+   "x": 143.83,
+   "y": 292.36,
+   "width": 38.95,
+   "height": 38.94
+  },
+  {
+   "id": "417",
+   "row": 4,
+   "column": 8,
+   "type": "standard",
+   "x": 191.78,
+   "y": 292.36,
+   "width": 38.95,
+   "height": 38.94
+  },
+  {
+   "id": "416",
+   "row": 4,
+   "column": 9,
+   "type": "standard",
+   "x": 239.73,
+   "y": 292.36,
+   "width": 38.95,
+   "height": 38.94
+  },
+  {
+   "id": "415",
+   "row": 4,
+   "column": 10,
+   "type": "standard",
+   "x": 287.67,
+   "y": 292.36,
+   "width": 38.95,
+   "height": 38.94
+  },
+  {
+   "id": "414",
+   "row": 4,
+   "column": 11,
+   "type": "standard",
+   "x": 335.61,
+   "y": 292.36,
+   "width": 38.95,
+   "height": 38.94
+  },
+  {
+   "id": "413",
+   "row": 4,
+   "column": 12,
+   "type": "standard",
+   "x": 383.55,
+   "y": 292.36,
+   "width": 38.95,
+   "height": 38.94
+  },
+  {
+   "id": "412",
+   "row": 4,
+   "column": 13,
+   "type": "standard",
+   "x": 431.51,
+   "y": 292.36,
+   "width": 38.95,
+   "height": 38.94
+  },
+  {
+   "id": "411",
+   "row": 4,
+   "column": 20,
+   "type": "standard",
+   "x": 767.11,
+   "y": 292.36,
+   "width": 38.95,
+   "height": 38.94
+  },
+  {
+   "id": "410",
+   "row": 4,
+   "column": 21,
+   "type": "standard",
+   "x": 815.07,
+   "y": 292.36,
+   "width": 38.95,
+   "height": 38.94
+  },
+  {
+   "id": "409",
+   "row": 4,
+   "column": 22,
+   "type": "standard",
+   "x": 863,
+   "y": 292.36,
+   "width": 38.95,
+   "height": 38.94
+  },
+  {
+   "id": "408",
+   "row": 4,
+   "column": 23,
+   "type": "standard",
+   "x": 910.96,
+   "y": 292.36,
+   "width": 38.95,
+   "height": 38.94
+  },
+  {
+   "id": "407",
+   "row": 4,
+   "column": 24,
+   "type": "standard",
+   "x": 958.9,
+   "y": 292.36,
+   "width": 38.95,
+   "height": 38.94
+  },
+  {
+   "id": "406",
+   "row": 4,
+   "column": 25,
+   "type": "standard",
+   "x": 1006.84,
+   "y": 292.36,
+   "width": 38.95,
+   "height": 38.94
+  },
+  {
+   "id": "405",
+   "row": 4,
+   "column": 26,
+   "type": "standard",
+   "x": 1054.79,
+   "y": 292.36,
+   "width": 38.95,
+   "height": 38.94
+  },
+  {
+   "id": "404",
+   "row": 4,
+   "column": 27,
+   "type": "standard",
+   "x": 1102.73,
+   "y": 292.36,
+   "width": 38.95,
+   "height": 38.94
+  },
+  {
+   "id": "403",
+   "row": 4,
+   "column": 28,
+   "type": "standard",
+   "x": 1150.69,
+   "y": 292.36,
+   "width": 38.95,
+   "height": 38.94
+  },
+  {
+   "id": "402",
+   "row": 4,
+   "column": 29,
+   "type": "standard",
+   "x": 1198.61,
+   "y": 292.36,
+   "width": 38.95,
+   "height": 38.94
+  },
+  {
+   "id": "401",
+   "row": 4,
+   "column": 30,
+   "type": "standard",
+   "x": 1246.56,
+   "y": 292.36,
+   "width": 38.95,
+   "height": 38.94
+  }
+ ],
+ "soldAs": [
+  {
+   "header": "Standard",
+   "amenities": [
+    "Reserved seating",
+    "Accessibility devices available",
+    "Dine-In Delivery to Seat",
+    "Ad Free Preshow"
+   ],
+   "count": 11
+  },
+  {
+   "header": "Standard",
+   "amenities": [
+    "Reserved seating",
+    "Accessibility devices available",
+    "Dine-In Delivery to Seat",
+    "Sing-Along",
+    "Ad Free Preshow"
+   ],
+   "count": 1
+  },
+  {
+   "header": "Standard",
+   "amenities": [
+    "Reserved seating",
+    "Accessibility devices available",
+    "Dine-In Delivery to Seat",
+    "Movie Party",
+    "Ad Free Preshow"
+   ],
+   "count": 1
+  }
+ ]
+}

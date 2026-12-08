@@ -30,11 +30,17 @@ The domain root is the only link you hand out. Someone who isn't signed
 in is sent to `account.canopysf.com` to sign in (or make an account),
 and comes straight back. See "Signing in" and "The admin" below.
 
-**Seat maps currently only cover AMC Metreon (San Francisco) — IMAX
-(Auditorium 16), Dolby Cinema (Auditorium 13), and Auditoriums 4, 5, 9,
-12, 14 and 15.** Other screens/theaters
-are coming soon; see `public/seat-layout.js` below for how a new one gets
-added.
+**Seat maps cover three San Francisco theaters:** AMC Metreon (all 16
+auditoriums, hand-built from screenshots of AMC's maps), Alamo Drafthouse
+New Mission (auditoriums 1–5) and Regal Stonestown Galleria (auditoriums
+1–12: 1 is 4DX, 9 ScreenX, 12 RPX). The Alamo and Regal maps are
+generated from Fandango's seat maps by `tools/fandango-seatmaps.js`
+(`fetch` saves a geometry-only snapshot per auditorium in
+`tools/fandango-snapshots/`; `build` turns the snapshots into the
+generated block of `public/seat-layout.js`, see
+`tools/fandango-layout.js` for how). Alamo's seat IDs are all digits, row
+then a two-digit seat: `113` is row 1, seat 13. See `public/seat-layout.js`
+below for how a new one gets added.
 
 Everything is persisted server-side in one SQLite file plus a few small
 files and images (see "Storage & backups" below).
@@ -97,8 +103,9 @@ files and images (see "Storage & backups" below).
   rows). `getSeatLayout(screenId)` looks one up, falling back to IMAX
   for an unknown id. The one place both `admin.html` and `public.html`
   get a layout from, so they always agree on which seat IDs exist for a
-  given showtime. Currently approximate, not pulled from AMC's real
-  charts -- safe to correct later since a seat's identity is just its ID
+  given showtime. The Metreon entries are approximate, not pulled from
+  AMC's real charts; the Alamo and Regal ones are generated from
+  Fandango's (see the top of this README). Both are safe to correct later since a seat's identity is just its ID
   string (e.g. `"F14"`); just don't rename/renumber a seat that's
   already assigned to someone (or a screen's key, one level up). Add a
   new auditorium by adding an entry here -- the admin editor's Screen

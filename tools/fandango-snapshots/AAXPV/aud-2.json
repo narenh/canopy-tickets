@@ -1,0 +1,340 @@
+{
+ "theaterId": "AAXPV",
+ "theaterName": "Alamo Drafthouse Cinema New Mission",
+ "auditoriumId": 2,
+ "totalSeatCount": 32,
+ "seats": [
+  {
+   "id": "112",
+   "row": 1,
+   "column": 3,
+   "type": "standard",
+   "x": 0,
+   "y": 0,
+   "width": 86.75,
+   "height": 86.75
+  },
+  {
+   "id": "111",
+   "row": 1,
+   "column": 4,
+   "type": "standard",
+   "x": 106.99,
+   "y": 0,
+   "width": 86.75,
+   "height": 86.75
+  },
+  {
+   "id": "110",
+   "row": 1,
+   "column": 5,
+   "type": "standard",
+   "x": 213.99,
+   "y": 0,
+   "width": 86.75,
+   "height": 86.75
+  },
+  {
+   "id": "109",
+   "row": 1,
+   "column": 6,
+   "type": "standard",
+   "x": 320.99,
+   "y": 0,
+   "width": 86.75,
+   "height": 86.75
+  },
+  {
+   "id": "108",
+   "row": 1,
+   "column": 7,
+   "type": "standard",
+   "x": 427.99,
+   "y": 0,
+   "width": 86.75,
+   "height": 86.75
+  },
+  {
+   "id": "107",
+   "row": 1,
+   "column": 8,
+   "type": "standard",
+   "x": 534.99,
+   "y": 0,
+   "width": 86.75,
+   "height": 86.75
+  },
+  {
+   "id": "106",
+   "row": 1,
+   "column": 9,
+   "type": "standard",
+   "x": 641.99,
+   "y": 0,
+   "width": 86.75,
+   "height": 86.75
+  },
+  {
+   "id": "105",
+   "row": 1,
+   "column": 10,
+   "type": "standard",
+   "x": 749.32,
+   "y": 0,
+   "width": 86.75,
+   "height": 86.75
+  },
+  {
+   "id": "104",
+   "row": 1,
+   "column": 11,
+   "type": "standard",
+   "x": 856.32,
+   "y": 0,
+   "width": 86.75,
+   "height": 86.75
+  },
+  {
+   "id": "103",
+   "row": 1,
+   "column": 12,
+   "type": "standard",
+   "x": 963.32,
+   "y": 0,
+   "width": 86.75,
+   "height": 86.75
+  },
+  {
+   "id": "102",
+   "row": 1,
+   "column": 13,
+   "type": "standard",
+   "x": 1070.32,
+   "y": 0,
+   "width": 86.75,
+   "height": 86.75
+  },
+  {
+   "id": "101",
+   "row": 1,
+   "column": 14,
+   "type": "standard",
+   "x": 1177.32,
+   "y": 0,
+   "width": 86.75,
+   "height": 86.75
+  },
+  {
+   "id": "212",
+   "row": 2,
+   "column": 3,
+   "type": "standard",
+   "x": 0,
+   "y": 217.71,
+   "width": 86.75,
+   "height": 86.75
+  },
+  {
+   "id": "211",
+   "row": 2,
+   "column": 4,
+   "type": "standard",
+   "x": 106.99,
+   "y": 217.71,
+   "width": 86.75,
+   "height": 86.75
+  },
+  {
+   "id": "210",
+   "row": 2,
+   "column": 5,
+   "type": "standard",
+   "x": 213.99,
+   "y": 217.71,
+   "width": 86.75,
+   "height": 86.75
+  },
+  {
+   "id": "209",
+   "row": 2,
+   "column": 6,
+   "type": "standard",
+   "x": 320.99,
+   "y": 217.71,
+   "width": 86.75,
+   "height": 86.75
+  },
+  {
+   "id": "208",
+   "row": 2,
+   "column": 7,
+   "type": "standard",
+   "x": 427.99,
+   "y": 217.71,
+   "width": 86.75,
+   "height": 86.75
+  },
+  {
+   "id": "207",
+   "row": 2,
+   "column": 8,
+   "type": "standard",
+   "x": 534.99,
+   "y": 217.71,
+   "width": 86.75,
+   "height": 86.75
+  },
+  {
+   "id": "206",
+   "row": 2,
+   "column": 9,
+   "type": "standard",
+   "x": 641.99,
+   "y": 217.71,
+   "width": 86.75,
+   "height": 86.75
+  },
+  {
+   "id": "205",
+   "row": 2,
+   "column": 10,
+   "type": "standard",
+   "x": 749.32,
+   "y": 217.71,
+   "width": 86.75,
+   "height": 86.75
+  },
+  {
+   "id": "204",
+   "row": 2,
+   "column": 11,
+   "type": "standard",
+   "x": 856.32,
+   "y": 217.71,
+   "width": 86.75,
+   "height": 86.75
+  },
+  {
+   "id": "203",
+   "row": 2,
+   "column": 12,
+   "type": "standard",
+   "x": 963.32,
+   "y": 217.71,
+   "width": 86.75,
+   "height": 86.75
+  },
+  {
+   "id": "202",
+   "row": 2,
+   "column": 13,
+   "type": "standard",
+   "x": 1070.32,
+   "y": 217.71,
+   "width": 86.75,
+   "height": 86.75
+  },
+  {
+   "id": "201",
+   "row": 2,
+   "column": 14,
+   "type": "standard",
+   "x": 1177.32,
+   "y": 217.71,
+   "width": 86.75,
+   "height": 86.75
+  },
+  {
+   "id": "308",
+   "row": 3,
+   "column": 4,
+   "type": "standard",
+   "x": 106.99,
+   "y": 435.42,
+   "width": 86.75,
+   "height": 86.75
+  },
+  {
+   "id": "307",
+   "row": 3,
+   "column": 5,
+   "type": "standard",
+   "x": 213.99,
+   "y": 435.42,
+   "width": 86.75,
+   "height": 86.75
+  },
+  {
+   "id": "306",
+   "row": 3,
+   "column": 6,
+   "type": "wheelchair",
+   "x": 320.99,
+   "y": 435.42,
+   "width": 86.75,
+   "height": 86.75
+  },
+  {
+   "id": "305",
+   "row": 3,
+   "column": 8,
+   "type": "wheelchair",
+   "x": 534.99,
+   "y": 435.42,
+   "width": 86.75,
+   "height": 86.75
+  },
+  {
+   "id": "304",
+   "row": 3,
+   "column": 9,
+   "type": "standard",
+   "x": 641.99,
+   "y": 435.42,
+   "width": 86.75,
+   "height": 86.75
+  },
+  {
+   "id": "303",
+   "row": 3,
+   "column": 10,
+   "type": "standard",
+   "x": 748.99,
+   "y": 435.42,
+   "width": 86.75,
+   "height": 86.75
+  },
+  {
+   "id": "302",
+   "row": 3,
+   "column": 11,
+   "type": "standard",
+   "x": 855.99,
+   "y": 435.42,
+   "width": 86.75,
+   "height": 86.75
+  },
+  {
+   "id": "301",
+   "row": 3,
+   "column": 12,
+   "type": "standard",
+   "x": 962.98,
+   "y": 435.42,
+   "width": 86.75,
+   "height": 86.75
+  }
+ ],
+ "soldAs": [
+  {
+   "header": "Standard",
+   "amenities": [
+    "Reserved seating",
+    "Accessibility devices available",
+    "Dine-In Delivery to Seat",
+    "Ad Free Preshow"
+   ],
+   "count": 10
+  }
+ ]
+}
