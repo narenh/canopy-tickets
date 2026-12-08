@@ -3522,7 +3522,7 @@ function buildSeatmap(obj){
         rowEl.appendChild(filler);
         continue;
       }
-      const seatId = row.letter + i;
+      const seatId = seatIdFor(row, i);
       const type = row.special[i] || 'seat';
       const seatEl = document.createElement('div');
       seatEl.className = 'seat' + (type !== 'seat' ? ' ' + type : '');

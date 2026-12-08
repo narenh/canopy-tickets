@@ -38,6 +38,13 @@
 // created for it. Unlike blankAfter, the numbering around the gap jumps
 // (Auditorium 9's row C goes C11, gap, C9).
 //
+// A row can set `numberDigits: 2` for chains whose seat IDs are all
+// digits: the row's label followed by the seat number padded to that many
+// digits. Alamo's "113" is row "1", seat 13 (`letter: '1'`); its seat 5
+// is "105", not "15". Without it an ID is just letter + number ("F14").
+// seatIdFor() below builds IDs either way, and splitSeatId() reads them
+// back.
+//
 // `formats` lists the projection formats a showtime in that auditorium
 // can be sold as -- the admin's Format dropdown shows only these once the
 // screen is picked, and the first is the default. What's stored on the
@@ -496,6 +503,24 @@ function getSeatLayout(screenId){
   return (SEAT_LAYOUTS[screenId] || SEAT_LAYOUTS[DEFAULT_SCREEN]).rows;
 }
 
+// A seat's ID from its row and number: "F" + 14 is "F14"; with
+// `numberDigits: 2`, "1" + 5 is "105" (see the comment at the top).
+function seatIdFor(row, number){
+  return row.letter + (row.numberDigits ? String(number).padStart(row.numberDigits, '0') : String(number));
+}
+
+// A seat ID's row and number: "F14" is row "F", 14; an all-digit ID is
+// Alamo's row + two-digit seat, so "113" is row "1", 13 and "1205" row
+// "12", 5. `digits` says which, so seatIdFor({letter: row, numberDigits:
+// digits}, n) rebuilds the same style. null for anything else.
+function splitSeatId(id){
+  let m = /^([A-Za-z]+)(\d+)$/.exec(id || '');
+  if (m) return { row: m[1], number: Number(m[2]), digits: 0 };
+  m = /^(\d+)(\d\d)$/.exec(id || '');
+  if (m) return { row: m[1], number: Number(m[2]), digits: 2 };
+  return null;
+}
+
 // A plain .sort() on seat IDs compares them as strings, so e.g. "K10"
 // sorts before "K9" (the character '1' is less than '9'). Splits each ID
 // into its row letters and seat number and compares those separately
@@ -510,14 +535,18 @@ function getSeatLayout(screenId){
 // descending makes a seat *list* read in that same left-to-right map
 // order (K12, K11, ... K9) instead of the walking-in order.
 //
-// Falls back to a plain string compare for anything that doesn't look
-// like "<letters><digits>" (there shouldn't be any, but better than
+// Alamo's all-digit IDs split the same way (see splitSeatId). Falls back
+// to a plain string compare for anything else (there shouldn't be any, but better than
 // throwing). Used by both admin.html and public.html wherever a list of
 // seat IDs needs to display in seat-map order rather than alphabetical.
 function compareSeatIds(a, b){
-  const matchA = /^([A-Za-z]+)(\d+)$/.exec(a);
-  const matchB = /^([A-Za-z]+)(\d+)$/.exec(b);
-  if (!matchA || !matchB) return a < b ? -1 : (a > b ? 1 : 0);
-  if (matchA[1] !== matchB[1]) return matchA[1] < matchB[1] ? -1 : 1;
-  return Number(matchB[2]) - Number(matchA[2]);
+  const sa = splitSeatId(a);
+  const sb = splitSeatId(b);
+  if (!sa || !sb) return a < b ? -1 : (a > b ? 1 : 0);
+  if (sa.row !== sb.row){
+    // Numbered rows (Alamo's) in number order, so row 9 comes before 10.
+    if (sa.digits && sb.digits) return Number(sa.row) - Number(sb.row);
+    return sa.row < sb.row ? -1 : 1;
+  }
+  return sb.number - sa.number;
 }

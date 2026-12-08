@@ -13,6 +13,7 @@ const { createTextSettingStore } = require('./lib/textSetting');
 const createCanopyAccount = require('./lib/canopyAccount');
 const { normalizeSeats, isHostSeat, CONCESSION_TAX_RATE } = require('./lib/seats');
 const pkpass = require('./lib/pkpass');
+const seatLayouts = require('./lib/seatLayouts');
 
 const ogImageStore = createImageStore('og');
 const logoImageStore = createImageStore('logo');
@@ -374,10 +375,10 @@ function canReleaseSeat(show, raw, viewer, now) {
 // row" is not the seat behind you, and guessing wrong here would be
 // worse than the narrower answer.
 function neighborSeatIds(seatId) {
-  const m = /^([A-Za-z]+)(\d+)$/.exec(seatId || '');
-  if (!m) return [];
-  const n = Number(m[2]);
-  return [m[1] + (n - 1), m[1] + (n + 1)];
+  const s = seatLayouts.splitSeatId(seatId);
+  if (!s) return [];
+  const row = { letter: s.row, numberDigits: s.digits };
+  return [seatLayouts.seatIdFor(row, s.number - 1), seatLayouts.seatIdFor(row, s.number + 1)];
 }
 
 // Whether someone with a peanut allergy (ticked in their profile) sits in
@@ -609,7 +610,9 @@ function walletPreviewUrl(m) {
 
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 const TIME_RE = /^\d{2}:\d{2}$/;
-const SEAT_ID_RE = /^[A-Za-z]{1,3}\d{1,3}$/;
+// "F14", or Alamo's all-digit row + two-digit seat ("113"; see
+// numberDigits in public/seat-layout.js).
+const SEAT_ID_RE = /^(?:[A-Za-z]{1,3}\d{1,3}|\d{3,4})$/;
 
 // Validates the showtime fields present in `body` and returns them in
 // stored form, or { error } for the first one that's wrong. Fields not in
@@ -1835,22 +1838,8 @@ function placeUnplacedPasses() {
 // future show at a theater and auditorium this app has a seat map for --
 // anything else stays unplaced for the host to sort out. The pass's seats
 // go into the block (see addPassSeatsToBlock), open, not anyone's yet.
-const SEAT_LAYOUT_SRC = fs.readFileSync(path.join(__dirname, 'public', 'seat-layout.js'), 'utf8');
-// The same SEAT_LAYOUTS the pages draw from, read out of the browser file.
-const SEAT_LAYOUTS = require('vm').runInNewContext(`${SEAT_LAYOUT_SRC}\n;SEAT_LAYOUTS`);
-
-// Every seat ID on a screen's map, or null for a screen with no map.
-function seatIdsOnMap(screen) {
-  const layout = SEAT_LAYOUTS[screen];
-  if (!layout) return null;
-  const ids = new Set();
-  layout.rows.forEach((row) => {
-    for (let i = 1; i <= row.count; i++) {
-      if (!(row.skip || []).includes(i)) ids.add(row.letter + i);
-    }
-  });
-  return ids;
-}
+// The same SEAT_LAYOUTS the pages draw from (lib/seatLayouts.js).
+const { SEAT_LAYOUT_SRC, seatIdsOnMap } = seatLayouts;
 
 // A pass is the host's tickets, so its seats belong in that showtime's
 // block. Adds the ones that aren't there yet, open; never touches a seat
