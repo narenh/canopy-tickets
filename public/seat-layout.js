@@ -352,12 +352,14 @@ const SEAT_LAYOUTS = {
   // takes no number, so the spots are B15-B8. Those numbers are
   // inferred. Companion seats B15, B12, B11, B8; wheelchair spots B14,
   // B13, B10, B9.
-  // Rows H and J sit under A's right-hand columns; H also has H12/H11
-  // out on their own, two empty columns before H10.
+  // Rows H and J sit under A8-A1. The room became PRIME in late 2026,
+  // which cut H to H8-H1 and J to J8-J1 (checked on AMC 2026-12-09;
+  // they used to be H12-H1 with H12/H11 apart, and J10-J1).
   'amc-metreon-15': {
     theater: 'AMC Metreon',
     auditorium: '15',
-    formats: ['Single Laser'],
+    name: 'PRIME',
+    formats: ['PRIME'],
     rows: [
       { letter: 'A', count: 22, special: {}, padStart: 1 },
       {
@@ -374,8 +376,8 @@ const SEAT_LAYOUTS = {
       { letter: 'E', count: 22, special: {} },
       { letter: 'F', count: 22, special: {} },
       { letter: 'G', count: 6, special: {}, padStart: 16 },
-      { letter: 'H', count: 12, special: {}, padStart: 9, blankAfter: {11: 2} },
-      { letter: 'J', count: 10, special: {}, padStart: 13 },
+      { letter: 'H', count: 8, special: {}, padStart: 15 },
+      { letter: 'J', count: 8, special: {}, padStart: 15 },
     ]
   },
 

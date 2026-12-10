@@ -17,7 +17,6 @@ generator never writes Metreon entries.
 |---|---|---|
 | 9 | Rows D–G end at 13 | Rows D–G end at 14 (D14, E14, F14, G14) |
 | 9 | Row C: companions C13, C12, C8, C7, C3, C2; wheelchair spaces C11, C9, C6, C4, C1 | Row C: companions C11, C10, C7, C6, C3, C2 (only those six); five wheelchair spaces as `WC<n>` |
-| 15 | Row H is H12–H1, row J is J10–J1 | Row H is H8–H1, row J is J8–J1 (no H9–H12, J9–J10) |
 
 Settled since:
 
@@ -26,6 +25,8 @@ Settled since:
   different numbers for the same physical seats.
 - **13:** J7 is a regular seat (AMC labels it companion, but no wheelchair
   space next to it can be bought), so Fandango was right.
+- **15:** the room became PRIME and lost H12–H9 and J10–J9; Fandango was
+  right. Entry updated (rows H and J, format PRIME).
 
 ## Wheelchair spaces, every auditorium
 
@@ -43,7 +44,7 @@ model, so most rooms show column offsets of a seat or two. The bigger ones:
   7 wide instead of 2.
 - **7, 9:** rows D–H one column further left.
 - **14:** rows H and J two columns further right.
-- **15:** rows G, H and J are much further right (G starts 25 columns in
+- **15 (before PRIME):** rows G, H and J were much further right (G starts 25 columns in
   instead of 16; H and J 22 instead of 9 and 13).
 
 Auditoriums 1, 4, 5, 6, 8, 10, 11, 12 and 16 (IMAX) match apart from the
