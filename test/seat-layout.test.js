@@ -52,5 +52,5 @@ test('the Metreon layouts are unchanged', () => {
   const keys = Object.keys(L.SEAT_LAYOUTS).filter((k) => k.startsWith('amc-metreon-'));
   assert.strictEqual(keys.length, 16);
   const hash = crypto.createHash('sha256').update(JSON.stringify(keys.map((k) => [k, L.SEAT_LAYOUTS[k]]))).digest('hex');
-  assert.strictEqual(hash, '');
+  assert.strictEqual(hash, '26a786fb0d647f8921a4ef58300d2f071365b6f74b2b0ace9324961af4a8e367');
 });
