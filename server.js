@@ -6,6 +6,7 @@ const multer = require('multer');
 const store = require('./lib/store');
 const { createImageStore } = require('./lib/uploadedImage');
 const posterStore = require('./lib/posterStore');
+const amcShowtimes = require('./lib/amcShowtimes');
 const { createWallet } = require('./lib/wallet/service');
 const walletImages = require('./lib/wallet/images');
 const concessionMenuStore = require('./lib/concessionMenu');
@@ -2066,99 +2067,25 @@ app.get('/api/public/passes/:id.pkpass', (req, res) => {
   res.sendFile(store.passFilePath(pass.id));
 });
 
-// ---------------- AMC API test (admin auth required, TEMPORARY) ----------------
+// ---------------- AMC showtimes ----------------
 //
-// One-off diagnostic, not wired into any page. Checks whether AMC_API_KEY
-// (set in Coolify, not available to this dev environment) can reach AMC's
-// public API at all, and whether it exposes anything menu/concession/
-// price-related for AMC Metreon 16 (SF) -- needed before building the
-// actual friend-order-building feature. The concessions/menu paths below
-// are guesses (AMC's public API isn't confirmed to expose that data at
-// all); this just probes them and reports back real status codes/bodies
-// instead of assuming. Hit /api/amc-test directly while logged in as
-// admin, read the JSON, then this whole block should come back out --
-// it's a debug tool, not a feature.
-app.get('/api/amc-test', requireAdmin, async (req, res) => {
-  const apiKey = process.env.AMC_API_KEY;
-  if (!apiKey) return res.status(500).json({ error: 'AMC_API_KEY not set in this environment' });
+// GET /api/public/amc-showtimes?theater=<Fandango id>&date=YYYY-MM-DD: the
+// day's AMC showtimes with auditorium numbers (lib/amcShowtimes.js), so the
+// app has them before any seat map loads. 404 for a theater that isn't AMC.
 
-  // Masked, not the raw key -- but enough to catch the #1 cause of "valid
-  // key, still rejected": a stray newline/space from pasting it into
-  // Coolify's env var field (trim() below would silently hide that, so
-  // report the raw length instead of trimming).
-  const keyDiagnostics = {
-    length: apiKey.length,
-    preview: apiKey.length > 8 ? `${apiKey.slice(0, 4)}...${apiKey.slice(-4)}` : '(too short to preview safely)',
-    hasWhitespace: /^\s|\s$/.test(apiKey) || /\s/.test(apiKey)
-  };
-
-  const base = 'https://api.amctheatres.com/v2';
-  const baseV1 = 'https://api.amctheatres.com/v1';
-
-  async function tryFetch(label, url, headers) {
-    try {
-      const r = await fetch(url, { headers });
-      const text = await r.text();
-      let body;
-      try {
-        body = JSON.parse(text);
-      } catch {
-        body = text.slice(0, 2000);
-      }
-      return { label, url, status: r.status, body };
-    } catch (err) {
-      return { label, url, error: err.message };
-    }
+app.get('/api/public/amc-showtimes', async (req, res) => {
+  const theater = String(req.query.theater || '');
+  const date = String(req.query.date || '');
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return res.status(400).json({ error: 'bad date' });
+  try {
+    const showtimes = await amcShowtimes.showtimes(theater, date);
+    if (!showtimes) return res.status(404).json({ error: 'not an AMC theater' });
+    res.set('Cache-Control', 'private, max-age=300');
+    res.json({ theater, date, showtimes });
+  } catch (err) {
+    console.error('amc-showtimes', theater, date, err.message);
+    res.status(502).json({ error: 'AMC unavailable' });
   }
-
-  // First run tried X-AMC-Vendor-API-Key (a guess, wrong) and got the
-  // exact same "requires vendor authentication" error a garbage key
-  // gets. AMC's own docs (developers.amctheatres.com/GettingStarted/
-  // Authentication, read via search since the portal blocks non-browser
-  // fetches) confirm the real header is X-AMC-Vendor-Key -- keep the old
-  // guesses in the variant probe too, purely to double check that switch
-  // was in fact the fix rather than assuming it.
-  const headerVariants = [
-    ['X-AMC-Vendor-Key', { 'X-AMC-Vendor-Key': apiKey, Accept: 'application/json' }],
-    ['X-AMC-Vendor-API-Key', { 'X-AMC-Vendor-API-Key': apiKey, Accept: 'application/json' }],
-    ['Authorization: Bearer', { Authorization: `Bearer ${apiKey}`, Accept: 'application/json' }]
-  ];
-  const headerVariantResults = [];
-  for (const [label, headers] of headerVariants) {
-    headerVariantResults.push(await tryFetch(`header variant: ${label}`, `${base}/theatres?pageSize=1`, headers));
-  }
-
-  const headers = { 'X-AMC-Vendor-Key': apiKey, Accept: 'application/json' };
-  const results = [];
-
-  // AMC's Theatres API v2 docs confirm a `name` query param filters by
-  // theatre name -- kept the raw/unfiltered call too as a sanity check.
-  results.push(await tryFetch('theatres?name=Metreon', `${base}/theatres?name=Metreon`, headers));
-  results.push(await tryFetch('theatres (raw, first page)', `${base}/theatres?pageSize=200`, headers));
-
-  // Pull a Metreon theatre id out of whichever of the above actually
-  // returned theatre objects.
-  let theatreId = null;
-  for (const r of results) {
-    const list = r.body && r.body._embedded && r.body._embedded.theatres;
-    if (Array.isArray(list)) {
-      const match = list.find((t) => typeof t.name === 'string' && t.name.toLowerCase().includes('metreon'));
-      if (match) {
-        theatreId = match.id;
-        break;
-      }
-    }
-  }
-
-  if (theatreId) {
-    results.push(await tryFetch('theatre detail', `${base}/theatres/${theatreId}`, headers));
-    // Real Concessions API v1 paths per AMC's docs (developers.amctheatres.com/ApiReference/concessions-api-v1),
-    // not guesses -- this is the actual menu-items-with-prices endpoint.
-    results.push(await tryFetch('concessions categories', `${baseV1}/theatres/${theatreId}/concessions/categories`, headers));
-    results.push(await tryFetch('concessions (menu items + prices)', `${baseV1}/theatres/${theatreId}/concessions`, headers));
-  }
-
-  res.json({ apiKeyPresent: true, keyDiagnostics, headerVariantResults, theatreId, results });
 });
 
 // ---------------- Pages ----------------
