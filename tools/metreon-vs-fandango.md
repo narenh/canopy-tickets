@@ -17,8 +17,15 @@ generator never writes Metreon entries.
 |---|---|---|
 | 9 | Rows D–G end at 13 | Rows D–G end at 14 (D14, E14, F14, G14) |
 | 9 | Row C: companions C13, C12, C8, C7, C3, C2; wheelchair spaces C11, C9, C6, C4, C1 | Row C: companions C11, C10, C7, C6, C3, C2 (only those six); five wheelchair spaces as `WC<n>` |
-| 13 | J7 is a companion seat | J7 is a standard seat |
 | 15 | Row H is H12–H1, row J is J10–J1 | Row H is H8–H1, row J is J8–J1 (no H9–H12, J9–J10) |
+
+Settled since:
+
+- **9:** AMC's map (checked 2026-12-09) matches the entry here. Fandango's
+  D14–G14 are phantom seats it always marks unavailable; its row C uses
+  different numbers for the same physical seats.
+- **13:** J7 is a regular seat (AMC labels it companion, but no wheelchair
+  space next to it can be bought), so Fandango was right.
 
 ## Wheelchair spaces, every auditorium
 

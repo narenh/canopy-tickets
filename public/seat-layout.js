@@ -133,7 +133,9 @@ const SEAT_LAYOUTS = {
   // D-H, not the same 22 -- it tops out at J16, not J22, because most of
   // what would be J15 down to J7 is wheelchair/companion space instead
   // of real seats (two 4-seat clusters plus one more single spot). Real
-  // seats are J16 and J6 down to J1 -- 7 seats total, out of 16 slots.
+  // seats are J16 and J7 down to J1 -- 8 seats total, out of 16 slots.
+  // AMC labels J7 a companion seat, but no wheelchair space it could go
+  // with can be bought, so it's a regular seat here.
   // The very bottom edge of that screenshot is still slightly cropped,
   // so treat this as high-confidence but not 100% certain.
   // Alignment fix (re-measured column by column off the screenshot): the
@@ -153,7 +155,7 @@ const SEAT_LAYOUTS = {
       { letter: 'F', count: 22, special: {} },
       { letter: 'G', count: 22, special: {} },
       { letter: 'H', count: 22, special: {}, padStart: 1 },
-      { letter: 'J', count: 16, special: {7:'comp', 8:'comp', 9:'wc', 10:'wc', 11:'comp', 12:'comp', 13:'wc', 14:'wc', 15:'comp'}, padStart: 1, blankAfter: {8: 6} },
+      { letter: 'J', count: 16, special: {8:'comp', 9:'wc', 10:'wc', 11:'comp', 12:'comp', 13:'wc', 14:'wc', 15:'comp'}, padStart: 1, blankAfter: {8: 6} },
     ]
   },
 
