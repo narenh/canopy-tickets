@@ -220,13 +220,17 @@ test('day of, paid, AMC pass in: the poster style with the QR (no digits)', () =
   assert.strictEqual(json.semantics.venueName, 'AMC Metreon 16 \u00b7 Aud 13', 'the poster face shows the auditorium');
   assert.deepStrictEqual(json.barcodes, [{ format: 'PKBarcodeFormatQR', message: '1122707601-1', messageEncoding: 'iso-8859-1' }]);
   assert.strictEqual(fieldOf(json, 'paid').value, 'Paid ✓');
-  // On the day, Go to Location takes View Schedule's place.
-  assert.deepStrictEqual(json.featuredActions.map((x) => x.type), ['order', 'place']);
-  assert.strictEqual(json.featuredActions[1].placeIdentifier, 'IEFA03AAF404DD9DA');
+  // Food orders still open: Order on its own (Wallet drops it on the poster next to a place).
+  assert.deepStrictEqual(json.featuredActions.map((x) => x.type), ['order']);
+  // Orders closed, nothing owed: Go to Location instead.
+  const closed = pass({ ...show, ordersClosed: true }, { now, passes: [AMC] });
+  assert.deepStrictEqual(closed.json.featuredActions.map((x) => x.type), ['place']);
+  assert.strictEqual(closed.json.featuredActions[0].placeIdentifier, 'IEFA03AAF404DD9DA');
   // No poster uploaded: still the QR, on the classic pass.
   const plain = pass(show, { now, passes: [AMC], hasPoster: false });
   assert.strictEqual(plain.poster, false);
   assert.ok(plain.json.barcodes && !plain.json.preferredStyleSchemes);
+  assert.deepStrictEqual(plain.json.featuredActions.map((x) => x.type), ['order', 'viewSchedule']);
 });
 
 test("the theater comes from the showtime's screen: Regal's name, address and Maps place", () => {
@@ -240,7 +244,9 @@ test("the theater comes from the showtime's screen: Regal's name, address and Ma
   assert.deepStrictEqual(json.semantics.venueLocation, { latitude: 37.7290289, longitude: -122.4765769 });
   assert.strictEqual(fieldOf(json, 'theaterAddress').value, 'Regal Stonestown Galleria, Auditorium 12\n3251 20th Ave, San Francisco, CA 94132');
   assert.strictEqual(fieldOf(json, 'auditorium').value, '12 (RPX)');
-  assert.strictEqual(json.featuredActions[1].placeIdentifier, 'ID03FEE66D59B9EB9');
+  // Go to Location (once food orders close) uses the theater's Maps place.
+  const closed = pass({ ...show, ordersClosed: true }, { now, passes: [AMC] });
+  assert.strictEqual(closed.json.featuredActions[0].placeIdentifier, 'ID03FEE66D59B9EB9');
   // Alamo's all-digit seats sort row, then number.
   const alamo = showAt(now, 20 * DAY, { screen: 'alamo-new-mission-1', seats: {
     211: { status: 'assigned', name: 'Ana Alvarez', personId: 'p-ana', paid: false, concessions: [] },
