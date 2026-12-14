@@ -240,8 +240,12 @@ test("the theater comes from the showtime's screen: Regal's name, address and Ma
   show.seats.F9.paid = true;
   const { json } = pass(show, { now, passes: [AMC] });
   assert.strictEqual(json.semantics.venueName, 'Regal Stonestown Galleria \u00b7 Aud 12');
-  assert.strictEqual(json.semantics.venuePlaceID, 'ID03FEE66D59B9EB9');
-  assert.deepStrictEqual(json.semantics.venueLocation, { latitude: 37.7290289, longitude: -122.4765769 });
+  // While Order is on the poster, no venue location (Wallet would show Maps instead of Order).
+  assert.strictEqual(json.semantics.venuePlaceID, undefined);
+  assert.strictEqual(json.semantics.venueLocation, undefined);
+  const after = pass({ ...show, ordersClosed: true }, { now, passes: [AMC] });
+  assert.strictEqual(after.json.semantics.venuePlaceID, 'ID03FEE66D59B9EB9');
+  assert.deepStrictEqual(after.json.semantics.venueLocation, { latitude: 37.7290289, longitude: -122.4765769 });
   assert.strictEqual(fieldOf(json, 'theaterAddress').value, 'Regal Stonestown Galleria, Auditorium 12\n3251 20th Ave, San Francisco, CA 94132');
   assert.strictEqual(fieldOf(json, 'auditorium').value, '12 (RPX)');
   // Go to Location (once food orders close) uses the theater's Maps place.
