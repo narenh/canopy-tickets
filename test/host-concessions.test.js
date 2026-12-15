@@ -22,3 +22,16 @@ test('finalized order: owner write refused, host write allowed', () => {
   assert.ok(r.ok);
   assert.strictEqual(r.showtime.seats.F9.concessions.length, 1);
 });
+
+test('host paid flags: ticket and food set separately', () => {
+  const store = require('../lib/sqliteStore').init();
+  const m = store.createMovie('Paid'); const movieId = (m.movie || m).id;
+  const id = store.createShowtime(movieId, { date: '2026-12-21', time: '19:00' }).showtime.id;
+  store.setSeat(id, 'F6', { name: 'Oren', paid: false, concessionsPaid: false, guest: false });
+  let s = store.setSeatPaid(id, 'F6', { concessions: true }).showtime.seats.F6;
+  assert.strictEqual(s.paid, false); assert.strictEqual(s.concessionsPaid, true);
+  s = store.setSeatPaid(id, 'F6', { ticket: true }).showtime.seats.F6;
+  assert.strictEqual(s.paid, true); assert.strictEqual(s.concessionsPaid, true);
+  s = store.setSeatPaid(id, 'F6', { concessions: false }).showtime.seats.F6;
+  assert.strictEqual(s.paid, true); assert.strictEqual(s.concessionsPaid, false);
+});

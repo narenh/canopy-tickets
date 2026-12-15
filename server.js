@@ -847,6 +847,22 @@ app.put('/api/showtimes/:id/seats/:seatId/concessions', async (req, res) => {
   res.json({ showtime: withScreenFallback(result.showtime) });
 });
 
+// The host marking a seat's ticket and/or food paid, each on its own.
+app.put('/api/showtimes/:id/seats/:seatId/paid', async (req, res) => {
+  if (!SEAT_ID_RE.test(req.params.seatId)) return res.status(400).json({ error: 'bad seat id' });
+  const body = req.body || {};
+  const patch = {};
+  if (typeof body.ticket === 'boolean') patch.ticket = body.ticket;
+  if (typeof body.concessions === 'boolean') patch.concessions = body.concessions;
+  if (!Object.keys(patch).length) return res.status(400).json({ error: 'ticket and/or concessions must be booleans' });
+  const result = await store.setSeatPaid(req.params.id, req.params.seatId, patch);
+  if (!result.ok) {
+    if (result.reason === 'not_found') return res.status(404).json({ error: 'not found' });
+    return res.status(409).json({ error: 'that seat is not reserved yet' });
+  }
+  res.json({ showtime: withScreenFallback(result.showtime) });
+});
+
 // One seat in your block: who it's for and whether they've paid. Their
 // concession order isn't the editor's to change and stays on the seat
 // unless the name is cleared (see setSeat in lib/sqliteStore.js).
