@@ -834,6 +834,19 @@ app.post('/api/showtimes/:id/duplicate', (req, res) => {
   res.status(201).json({ showtime: withScreenFallback(result.showtime) });
 });
 
+// The host changing anyone's cart, before or after the order is finalized.
+app.put('/api/showtimes/:id/seats/:seatId/concessions', async (req, res) => {
+  if (!SEAT_ID_RE.test(req.params.seatId)) return res.status(400).json({ error: 'bad seat id' });
+  const { items } = req.body || {};
+  if (!Array.isArray(items)) return res.status(400).json({ error: 'items must be an array' });
+  const result = await store.setSeatConcessions(req.params.id, req.params.seatId, items, { host: true });
+  if (!result.ok) {
+    if (result.reason === 'not_found') return res.status(404).json({ error: 'not found' });
+    return res.status(409).json({ error: 'that seat is not reserved yet' });
+  }
+  res.json({ showtime: withScreenFallback(result.showtime) });
+});
+
 // One seat in your block: who it's for and whether they've paid. Their
 // concession order isn't the editor's to change and stays on the seat
 // unless the name is cleared (see setSeat in lib/sqliteStore.js).
