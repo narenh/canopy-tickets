@@ -925,6 +925,11 @@ app.post('/api/showtimes/:id/orders-closed', (req, res) => {
   if (typeof closed !== 'boolean') {
     return res.status(400).json({ error: 'closed must be a boolean' });
   }
+  // Finalizing prices every cart at today's menu (see repriceConcessions).
+  if (closed) {
+    const repriced = store.repriceConcessions(req.params.id, concessionMenuStore.get().items);
+    if (!repriced.ok) return sendResult(res, repriced);
+  }
   const result = store.patchShowtime(req.params.id, { ordersClosed: closed });
   if (!result.ok) return sendResult(res, result);
   res.json({ showtime: withScreenFallback(result.showtime) });

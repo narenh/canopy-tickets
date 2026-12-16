@@ -35,3 +35,19 @@ test('host paid flags: ticket and food set separately', () => {
   s = store.setSeatPaid(id, 'F6', { concessions: false }).showtime.seats.F6;
   assert.strictEqual(s.paid, true); assert.strictEqual(s.concessionsPaid, false);
 });
+
+test('finalizing reprices carts from the current menu', () => {
+  const store = require('../lib/sqliteStore').init();
+  const m = store.createMovie('Reprice'); const movieId = (m.movie || m).id;
+  const id = store.createShowtime(movieId, { date: '2026-12-22', time: '19:00' }).showtime.id;
+  store.setSeat(id, 'E23', { name: 'Matt', paid: false, concessionsPaid: false, guest: false });
+  store.setSeatConcessions(id, 'E23', [
+    { itemId: 'pop', name: 'Large Popcorn', price: 10.49, qty: 2 },
+    { itemId: 'gone', name: 'Old Thing', price: 3, qty: 1 }
+  ]);
+  const r = store.repriceConcessions(id, [{ id: 'pop', price: 11.29 }]);
+  assert.deepStrictEqual(r, { ok: true, changed: 1 });
+  const lines = store.setSeatPaid(id, 'E23', {}).showtime.seats.E23.concessions;
+  assert.strictEqual(lines[0].price, 11.29);
+  assert.strictEqual(lines[1].price, 3);
+});
