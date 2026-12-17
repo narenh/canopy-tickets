@@ -51,3 +51,21 @@ test('finalizing reprices carts from the current menu', () => {
   assert.strictEqual(lines[0].price, 11.29);
   assert.strictEqual(lines[1].price, 3);
 });
+
+test('arrangeSeats swaps occupants with their flags and carts', () => {
+  const store = require('../lib/sqliteStore').init();
+  const m = store.createMovie('Arrange'); const movieId = (m.movie || m).id;
+  const id = store.createShowtime(movieId, { date: '2026-12-23', time: '23:00' }).showtime.id;
+  store.setSeat(id, 'G32', { name: 'Host', paid: false, concessionsPaid: false, guest: false });
+  store.setSeat(id, 'G33', { name: 'Hudson', paid: true, concessionsPaid: false, guest: false });
+  store.setSeatConcessions(id, 'G33', [{ itemId: 'pop', name: 'Popcorn', price: 9.49, qty: 1 }]);
+  const r = store.arrangeSeats(id, { G32: 'G33', G33: 'G32' });
+  assert.ok(r.ok);
+  assert.strictEqual(r.showtime.seats.G32.name, 'Hudson');
+  assert.strictEqual(r.showtime.seats.G32.paid, true);
+  assert.strictEqual(r.showtime.seats.G32.concessions.length, 1);
+  assert.strictEqual(r.showtime.seats.G33.name, 'Host');
+  assert.strictEqual(r.showtime.seats.G33.concessions.length, 0);
+  assert.strictEqual(store.arrangeSeats(id, { G32: 'G33' }).reason, 'bad_moves');
+  assert.strictEqual(store.arrangeSeats(id, { G32: 'G33', X1: 'G32' }).reason, 'bad_moves');
+});

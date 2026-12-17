@@ -847,6 +847,22 @@ app.put('/api/showtimes/:id/seats/:seatId/concessions', async (req, res) => {
   res.json({ showtime: withScreenFallback(result.showtime) });
 });
 
+// The host rearranging the block: {"moves": {"<target seat>": "<source seat>", ...}}
+// moves each source seat's occupant (and their paid flags and cart) into
+// the target seat, all at once. Must be a permutation of block seats.
+app.post('/api/showtimes/:id/seats/arrange', (req, res) => {
+  const moves = (req.body || {}).moves;
+  if (!moves || typeof moves !== 'object' || Array.isArray(moves)) return res.status(400).json({ error: 'moves must be an object' });
+  const ids = Object.keys(moves).concat(Object.values(moves));
+  if (!ids.every((v) => typeof v === 'string' && SEAT_ID_RE.test(v))) return res.status(400).json({ error: 'bad seat id' });
+  const result = store.arrangeSeats(req.params.id, moves);
+  if (!result.ok) {
+    if (result.reason === 'not_found') return res.status(404).json({ error: 'not found' });
+    return res.status(400).json({ error: 'moves must rearrange seats in the block', reason: result.reason });
+  }
+  res.json({ showtime: withScreenFallback(result.showtime) });
+});
+
 // The host marking a seat's ticket and/or food paid, each on its own.
 app.put('/api/showtimes/:id/seats/:seatId/paid', async (req, res) => {
   if (!SEAT_ID_RE.test(req.params.seatId)) return res.status(400).json({ error: 'bad seat id' });
